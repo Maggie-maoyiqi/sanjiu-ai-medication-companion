@@ -1,0 +1,46 @@
+{
+  "providers": {
+    "deepseek": {
+      "apiKey": "${DEEPSEEK_API_KEY}",
+      "apiBase": "${DEEPSEEK_BASE_URL}"
+    }
+  },
+  "agents": {
+    "defaults": {
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "workspace": "./nanobot_workspace"
+    }
+  },
+  "channels": {
+    "weixin": {
+      "enabled": true,
+      "allowFrom": ["*"]
+    }
+  },
+  "tools": {
+    "restrictToWorkspace": true,
+    "mcpServers": {
+      "medication-companion": {
+        "type": "stdio",
+        "command": "python3",
+        "args": ["-m", "app.mcp_server"],
+        "cwd": ".",
+        "toolTimeout": 60,
+        "enabledTools": [
+          "medication_knowledge_query",
+          "personalized_medication_query",
+          "recognize_medication_image",
+          "propose_medication_plan",
+          "resolve_wechat_user",
+          "confirm_recognized_medication",
+          "fetch_dxy_drug_manual",
+          "rebuild_private_medication_knowledge",
+          "medication_safety_check",
+          "medication_today_schedule",
+          "medication_confirm_taken"
+        ]
+      }
+    }
+  }
+}

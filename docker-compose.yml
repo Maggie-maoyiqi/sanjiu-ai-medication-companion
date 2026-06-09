@@ -1,0 +1,32 @@
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      DATABASE_PATH: /data/medication_companion.db
+    volumes: ["appdata:/data"]
+  scheduler:
+    build: .
+    command: ["python", "-m", "app.scheduler"]
+    environment:
+      DATABASE_PATH: /data/medication_companion.db
+    volumes: ["appdata:/data"]
+    depends_on: [api]
+  nanobot:
+    build: .
+    profiles: ["agent"]
+    command: ["nanobot", "gateway"]
+    environment:
+      DATABASE_PATH: /data/medication_companion.db
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    volumes:
+      - appdata:/data
+      - ./nanobot_workspace:/app/nanobot_workspace
+      - ./nanobot_config.docker.json:/root/.nanobot/config.json
+      - nanobotstate:/root/.nanobot/weixin
+    depends_on: [api]
+volumes:
+  appdata:
+  nanobotstate:

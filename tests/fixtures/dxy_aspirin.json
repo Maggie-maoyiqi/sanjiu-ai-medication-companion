@@ -1,0 +1,24 @@
+{
+  "code": 200,
+  "message": "Successful!",
+  "success": true,
+  "result": {
+    "data": {
+      "manualId": "192584",
+      "genericName": "阿司匹林肠溶片",
+      "brandName": "阿司匹林肠溶片",
+      "approveNo": "国药准字H14021593",
+      "strength": "50mg",
+      "vendor": "山西同达药业有限公司",
+      "ingredientName": "阿司匹林",
+      "indication": "用于抗血小板治疗等适应症。",
+      "usageAndDosage": "具体剂量应遵医嘱。",
+      "adverseReactions": "可能出现胃肠道不适和出血风险。",
+      "contraindication": "对阿司匹林过敏者禁用。",
+      "elderlymedication": "老年患者应关注毒性反应。",
+      "drugInteractions": "与抗凝药同用可增加出血危险。",
+      "storage": "密封，在干燥处保存。",
+      "executiveStandards": "测试数据"
+    }
+  }
+}
